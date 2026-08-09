@@ -7,11 +7,12 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "seo:check": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
-    "@astrojs/sitemap": "^3.7.1",
+    "@astrojs/sitemap": "^3.7.3",
     "@astrojs/tailwind": "^6.0.2",
     "@cloudinary/url-gen": "^1.22.0",
     "@fontsource-variable/montserrat": "^5.2.8",
@@ -21,7 +22,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "aos": "^2.3.4",
-    "astro": "^5.18.1",
+    "astro": "^5.18.2",
     "astro-i18n": "^2.2.4",
     "astro-i18next": "^1.0.0-beta.21",
     "astro-icon": "^1.1.5",
@@ -30,7 +31,7 @@
     "astro-sitemap": "^1.0.0",
     "flatpickr": "^4.6.13",
     "flowbite": "^4.0.1",
-    "i18next-fs-backend": "^2.6.1",
+    "i18next-fs-backend": "^2.6.7",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "solid-js": "^1.9.11",

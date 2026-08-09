@@ -1,57 +1,97 @@
 ---
 import { SEO } from "astro-seo";
-const {title} = Astro.props;
-import i18next, { t } from "i18next";
+import i18next from "i18next";
 import 'aos/dist/aos.css';
 import { HeadHrefLangs } from "astro-i18next/components";
-// Font ottimizzati - solo le variabili
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/open-sans';
 import CookieConsent from '../components/CookieConsent.astro';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '../utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, canonical, ogImage = DEFAULT_OG_IMAGE, noindex = false } = Astro.props;
+
+if (!title?.trim() || !description?.trim()) {
+  throw new Error(
+    `[SEO] title e description sono props obbligatorie per ${Astro.url.pathname}. Nessun fallback generico consentito.`
+  );
+}
+
+const siteOrigin = (Astro.site?.origin ?? SITE_URL).replace(/\/$/, '');
+const pathWithSlash = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = canonical ?? `${siteOrigin}${pathWithSlash === '//' ? '/' : pathWithSlash}`;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+const locale = i18next.language?.startsWith('en') ? 'en_US' : 'it_IT';
+const isEn = i18next.language?.startsWith('en');
+const itAlternate = canonicalUrl.replace(`${siteOrigin}/en/`, `${siteOrigin}/`).replace(`${siteOrigin}/en`, `${siteOrigin}/`);
+const enAlternate = isEn
+  ? canonicalUrl
+  : canonicalUrl === `${siteOrigin}/`
+    ? `${siteOrigin}/en/`
+    : canonicalUrl.replace(siteOrigin, `${siteOrigin}/en`);
 ---
 
 <!DOCTYPE html>
 <html lang={i18next.language} class="scroll-smooth">
 <head>
     <SEO
-    title={t("site.title")}
-    description={t("site.description")}
+    title={title}
+    description={description}
+    canonical={canonicalUrl}
+    noindex={noindex}
     openGraph={{
       basic: {
-        title: t("og.title"),
+        title: title,
         type: "website",
-        image: t("og.image"),
-        url: "https://www.agriturismolarondine.it",
-      }
+        image: absoluteOgImage,
+        url: canonicalUrl,
+      },
+      optional: {
+        description: description,
+        siteName: SITE_NAME,
+        locale: locale,
+      },
+    }}
+    twitter={{
+      card: "summary_large_image",
+      title: title,
+      description: description,
+      image: absoluteOgImage,
     }}
     extend={{
-      link: [{ rel: "icon", href: "/favicon.jpg" }],
+      link: [
+        { rel: "icon", href: "/favicon.jpg" },
+        { rel: "alternate", hreflang: "it", href: itAlternate },
+        { rel: "alternate", hreflang: "en", href: enAlternate },
+        { rel: "alternate", hreflang: "x-default", href: itAlternate },
+      ],
       meta: [
-        { property: "og:locale", content: "it_IT" },
-        { property: "og:site_name", content: "Agriturismo La Rondine" },
+        { property: "og:locale", content: locale },
+        { property: "og:site_name", content: SITE_NAME },
       ],
     }}
   />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{t("site.title")}</title>
-    <meta name="description" content={t("site.description")} />
     <HeadHrefLangs />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.jpg" />
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Preload critici -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 
-    <!-- CSS critici inline per evitare render-blocking -->
     <style>
-      /* Font display swap per evitare layout shift */
       @font-face {
         font-family: 'Montserrat Variable';
         font-display: swap;
@@ -63,7 +103,6 @@ import CookieConsent from '../components/CookieConsent.astro';
     </style>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print" onload="this.media='all'">
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZMG6J5XPH"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -77,7 +116,6 @@ import CookieConsent from '../components/CookieConsent.astro';
 <slot />
 <CookieConsent />
 
-    <!-- Script ottimizzati - solo una versione di Flowbite -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js" defer></script>
     <script is:inline defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js"></script>
     <script is:inline src="/fslightbox.js"></script>

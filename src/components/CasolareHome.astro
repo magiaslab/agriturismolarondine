@@ -11,13 +11,17 @@ import logo1 from "../assets/img/Logo-bassa.webp"
 import logo2 from "../assets/img/lop_bolgheri.png"
 import logo3 from "../assets/img/logoambitocde.png"
 
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+}
+const { as: HeadingTag = 'h2' } = Astro.props;
 ---
 
 
 <section class="bg-secondary dark:bg-gray-900 px-4">
   <div class="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
       <div class="mr-auto place-self-center lg:col-span-7">
-          <h1 class="max-w-2xl mb-6 text-4xl lg:text-6xl text-primary font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white">{t("casolare_home.title")}</h1>
+          <HeadingTag class="max-w-2xl mb-6 text-4xl lg:text-6xl text-primary font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white">{t("casolare_home.title")}</HeadingTag>
           <p class="max-w-2xl mb-6 text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">{t("casolare_home.text1")}</p>
           <p class="max-w-2xl mb-6 text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">{t("casolare_home.text2")}</p>
 

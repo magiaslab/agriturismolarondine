@@ -1,11 +1,14 @@
 ---
+import { ensureI18n } from "../utils/i18n";
+import { getPageSeo, warnSeoLengths } from "../utils/seo";
 import MainLayout from "../layouts/Main.astro";
+import FaqSchema from "../components/FaqSchema.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BookingBanner from "../components/BookingBanner.astro";
 import LightweightSlider from "../components/LightweightSlider.astro";
 import VideoCantina from "../components/VideoCantina.astro";
-import i18next, { t, changeLanguage } from "i18next";
+import i18next, { t } from "i18next";
 const lang = i18next.language;
 const base = lang === "it" ? "" : `/${lang}`;
 import { getImage } from "astro:assets";
@@ -27,7 +30,6 @@ import sliderImg1 from "../assets/img/vini-di-bolgheri.jpg";
 import sliderImg2 from "../assets/img/Vino-di-Bolgheri-03.webp";
 import sliderImg3 from "../assets/img/Vino-di-Bolgheri-07.webp";
 
-changeLanguage("it");
 
 // Configurazione slider cantina con immagini ottimizzate
 const cantinaImages = [
@@ -44,10 +46,21 @@ const cantinaImages = [
     alt: t("cantina.slider.alt3")
   }
 ];
+
+await ensureI18n("it");
+
+const seoData = getPageSeo('it', 'cantina');
+warnSeoLengths('it', 'cantina', seoData);
 ---
 
 
-<MainLayout title="Appartamento Jolly - Agriturismo La Rondine Bolgheri">
+<MainLayout
+  title={seoData.title}
+  description={seoData.description}
+  canonical={seoData.canonical}
+>
+<FaqSchema locale="it" />
+
 <Header/>
 <LightweightSlider images={cantinaImages} autoplay={true} interval={5000} />
 <section class="bg-secondary dark:bg-gray-900">
@@ -92,7 +105,7 @@ const cantinaImages = [
   
         <div class="md:pt-8">
   
-          <h1 class="mb-4 text-center text-4xl font-bold text-primary sm:text-3xl md:mb-6 md:text-left">{t("cantina.title3")}</h1>
+          <h2 class="mb-4 text-center text-4xl font-bold text-primary sm:text-3xl md:mb-6 md:text-left">{t("cantina.title3")}</h2>
   
           <p class="mb-6 text-gray-500 sm:text-lg md:mb-8">{t("cantina.text4")}</p>
   

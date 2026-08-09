@@ -6,7 +6,10 @@ const lang = i18next.language;
 const base = lang === 'it' ? '' : `/${lang}`;
 import img1 from "../assets/img/toscana.svg"
 
-
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+}
+const { as: HeadingTag = 'h2' } = Astro.props;
 ---
 
 <section class="relative py-10 bg-secondary">
@@ -15,7 +18,7 @@ import img1 from "../assets/img/toscana.svg"
   
       <div class="grid grid-cols-12 gap-y-6 lg:gap-0">
         <div class="col-span-12 lg:col-span-4">
-          <h1 class=" text-primary font-sans font-extrabold text-4xl lg:text-6xl leading-tight">{t("agriturismo.title2")}</h1>
+          <HeadingTag class=" text-primary font-sans font-extrabold text-4xl lg:text-6xl leading-tight">{t("agriturismo.title2")}</HeadingTag>
           <Image src={img1} alt="Toscana" width="300" height="300" class="mt-8"/>
         
         </div>

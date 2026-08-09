@@ -10,6 +10,7 @@
     },
     "hero": {
         "title": "In the heart of the Bolgheri countryside",
+        "h1": "Farmhouse in Bolgheri, Tuscany — vineyards and sea",
         "claim": "La Rondine Agriturism in Bolgheri",
       "subtitle": "A simple agriturismo, in a beautiful place!",
       "prenota": "Booking Now",
@@ -196,7 +197,7 @@
 "scoprilo":"Discover it"
   },
   "cantina" :{
-    "title1" :"Enjoy a delightful wine tasting featuring our wines.",
+    "title1" :"Bolgheri DOC wine tasting at our farmhouse",
     "text1" :"For those interested, during their stay, guests will have the opportunity to visit the winery and taste our current wines. Moreover, during the harvest season, guests can witness the grape harvest firsthand, experiencing the excitement of rural work.",
     "btn1":"Book your tasting now!",
     "btn2":"Where are we?",

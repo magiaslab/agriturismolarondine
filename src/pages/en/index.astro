@@ -1,6 +1,9 @@
 ---
-import { changeLanguage } from "i18next";
+import { getPageSeo, warnSeoLengths } from "../../utils/seo";
+
 import MainLayout from "../../layouts/Main.astro";
+import FaqSchema from "../../components/FaqSchema.astro";
+import { ensureI18n } from "../../utils/i18n";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import HeroHome from "../../components/HeroHome.astro";
@@ -13,14 +16,23 @@ import Video from "../../components/Video.astro";
 import TerritorioHome from "../../components/Territorio_home.astro";
 import Cta from "../../components/Cta.astro";
 
-changeLanguage("en");
+await ensureI18n("en");
+
+const seoData = getPageSeo('en', 'home');
+warnSeoLengths('en', 'home', seoData);
 ---
 
 
 
 
 
-<MainLayout title="Agriturismo La Rondine Bolgheri">
+<MainLayout
+  title={seoData.title}
+  description={seoData.description}
+  canonical={seoData.canonical}
+>
+<FaqSchema locale="en" />
+
 <Header/>
 <HeroHome/>
 
