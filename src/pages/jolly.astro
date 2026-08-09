@@ -1,9 +1,12 @@
 ---
+import { ensureI18n } from "../utils/i18n";
+import { getPageSeo, warnSeoLengths } from "../utils/seo";
 import MainLayout from "../layouts/Main.astro";
+import ApartmentSchema from "../components/ApartmentSchema.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BookingBanner from "../components/BookingBanner.astro";
-import i18next, { t, changeLanguage } from "i18next";
+import i18next, { t } from "i18next";
 const lang = i18next.language;
 const base = lang === "it" ? "" : `/${lang}`;
 import { getImage } from "astro:assets";
@@ -17,11 +20,20 @@ import img4 from "../assets/img/app/jolly04.jpg";
 import img5 from "../assets/img/app/image00005.jpeg";
 import img6 from "../assets/img/app/image00006.jpeg";
 
-changeLanguage("it");
+await ensureI18n("it");
+
+const seoData = getPageSeo('it', 'jolly');
+warnSeoLengths('it', 'jolly', seoData);
 ---
 
 
-<MainLayout title="Appartamento Jolly - Agriturismo La Rondine Bolgheri">
+<MainLayout
+  title={seoData.title}
+  description={seoData.description}
+  canonical={seoData.canonical}
+>
+<ApartmentSchema apartment="jolly" locale="it" />
+
 <Header/>
 <section class="hero relative z-[1] py-16 lg:py-28 px-0 bg-secondary bg-cover bg-no-repeat bg-center" style={`background-image: url(${optimizedBackground.src});`}>
   <div class="w-[calc(100%_-_3rem)] mx-auto max-w-lg lg:max-w-5xl xl:max-w-7xl">

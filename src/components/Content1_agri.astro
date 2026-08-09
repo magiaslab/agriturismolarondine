@@ -10,6 +10,10 @@ import img3 from "../assets/img/image00008.jpeg"
 import img4 from "../assets/img/image00010.jpeg"
 import img5 from "../assets/img/image00004.jpeg"
 
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+}
+const { as: HeadingTag = 'h1' } = Astro.props;
 ---
 
 <section class="bg-secondary dark:bg-gray-900 px-4" >
@@ -38,7 +42,7 @@ import img5 from "../assets/img/image00004.jpeg"
             </div>
         </div>         
         <div class="mr-auto place-self-center lg:col-span-6 ml-8 mt-7 lg:mt-0">
-            <h1 class="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-primary">{t("agriturismo.title")}</h1>
+            <HeadingTag class="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-primary">{t("agriturismo.title")}</HeadingTag>
             <p class="max-w-2xl mb-6 text-gray-500 lg:mb-8 md:text-s lg:text-s dark:text-gray-400">{t("agriturismo.text1")}</p>
             <p class="max-w-2xl mb-6 text-gray-500 lg:mb-8 md:text-s lg:text-s dark:text-gray-400">{t("agriturismo.text2")}</p>
             <h2 class="max-w-2xl mb-4 text-2xl font-semibold tracking-tight leading-none md:text-3xl xl:text-4xl text-primary">{t("agriturismo.text3_title")}</h2>

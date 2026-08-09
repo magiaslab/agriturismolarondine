@@ -1,9 +1,11 @@
 ---
+import { ensureI18n } from "../utils/i18n";
+import { getPageSeo, warnSeoLengths } from "../utils/seo";
 import MainLayout from "../layouts/Main.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BookingBanner from "../components/BookingBanner.astro";
-import i18next, { t, changeLanguage } from "i18next";
+import i18next, { t } from "i18next";
 const lang = i18next.language;
 const base = lang === "it" ? "" : `/${lang}`;
 import { getImage } from "astro:assets";
@@ -17,11 +19,18 @@ import img4 from "../assets/img/app/image00004.jpeg";
 import img5 from "../assets/img/app/image00005.jpeg";
 import img6 from "../assets/img/app/image00006.jpeg";
 
-changeLanguage("it");
+await ensureI18n("it");
+
+const seoData = getPageSeo('it', 'contatti');
+warnSeoLengths('it', 'contatti', seoData);
 ---
 
 
-<MainLayout title="Contatti - Agriturismo La Rondine Bolgheri">
+<MainLayout
+  title={seoData.title}
+  description={seoData.description}
+  canonical={seoData.canonical}
+>
 <Header/>
 <section class="contact-v3 relative z-[1] mb-10 bg-secondary">
     <div class="w-[calc(100%_-_2.5rem)] lg:w-[calc(100%_-_4rem)] mx-auto max-w-xl pt-11 pb-11 lg:mb-12">
@@ -38,7 +47,7 @@ changeLanguage("it");
             <div class="details-list__item py-5 lg:py-8">
               <dt class="font-bold mb-1.5 lg:mb-2">Dove siamo</dt>
               <dd class="leading-snug">
-                Loc. Campo al Noce 51 <br>57022 <br>Bolgheri (Li)
+                Loc. Campo al Noce 151 <br>57022 <br>Bolgheri (Li)
               </dd>
             </div>
           

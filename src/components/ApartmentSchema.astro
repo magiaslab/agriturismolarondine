@@ -1,0 +1,12 @@
+---
+import { getApartmentSchema, type ApartmentKey } from '../utils/schema';
+
+interface Props {
+  apartment: ApartmentKey;
+  locale?: 'it' | 'en';
+}
+
+const { apartment, locale = 'it' } = Astro.props;
+const schema = getApartmentSchema(apartment, locale);
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

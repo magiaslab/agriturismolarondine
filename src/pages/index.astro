@@ -1,6 +1,9 @@
 ---
-import { changeLanguage } from "i18next";
+import { ensureI18n } from "../utils/i18n";
+import { getPageSeo, warnSeoLengths } from "../utils/seo";
+
 import MainLayout from "../layouts/Main.astro";
+import FaqSchema from "../components/FaqSchema.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import HeroHome from "../components/HeroHome.astro";
@@ -14,22 +17,24 @@ import TerritorioHome from "../components/Territorio_home.astro";
 import Cta from "../components/Cta.astro";
 import AgriturismoSchema from "../components/AgriturismoSchema.astro";
 import PerformanceOptimizer from "../components/PerformanceOptimizer.astro";
-import { getSeoData } from "../utils/seo";
 
-changeLanguage("it");
+await ensureI18n("it");
 
-const seoData = getSeoData('home');
+const seoData = getPageSeo('it', 'home');
+warnSeoLengths('it', 'home', seoData);
 ---
 
 
 
 
 
-<MainLayout 
+<MainLayout
   title={seoData.title}
   description={seoData.description}
   canonical={seoData.canonical}
 >
+<FaqSchema locale="it" />
+
 <PerformanceOptimizer />
 <AgriturismoSchema />
 <Header/>

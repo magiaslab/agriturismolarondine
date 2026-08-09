@@ -1,12 +1,15 @@
 ---
+import { ensureI18n } from "../../utils/i18n";
+import { getPageSeo, warnSeoLengths } from "../../utils/seo";
 import MainLayout from "../../layouts/Main.astro";
+import FaqSchema from "../../components/FaqSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Slider from "../../components/sliderHomeIt.jsx";
 import BookingBanner from "../../components/BookingBanner.astro";
 import { getImage } from "astro:assets";
 import { Image } from "astro:assets";
-import i18next, { t, changeLanguage } from "i18next";
+import i18next, { t } from "i18next";
 import myBackground from "../../assets/img/image00002.jpeg";
 const optimizedBackground = await getImage({ src: myBackground, format: "webp" });
 const lang = i18next.language;
@@ -21,14 +24,23 @@ import Img7 from "../../assets/img/image00009.jpeg";
 import Content1 from "../../components/Content1_agri.astro";
 import Content2 from "../../components/Content2_agri.astro";
 
-changeLanguage("en");
+await ensureI18n("en");
+
+const seoData = getPageSeo('en', 'agriturismo');
+warnSeoLengths('en', 'agriturismo', seoData);
 ---
 
 
 
 
 
-<MainLayout title="Agriturismo La Rondine Bolgheri">
+<MainLayout
+  title={seoData.title}
+  description={seoData.description}
+  canonical={seoData.canonical}
+>
+<FaqSchema locale="en" />
+
 <Header/>
 <Slider client:load />
 <BookingBanner/>

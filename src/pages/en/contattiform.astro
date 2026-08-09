@@ -1,15 +1,20 @@
 ---
-import { changeLanguage } from "i18next";
+import { ensureI18n } from "../../utils/i18n";
 import Main from "../../layouts/Main.astro";
 import ContactForm from "../../components/ContactForm.astro";
 import Header from "../../components/Header.astro";
 
-changeLanguage("en");
+await ensureI18n("en");
 ---
 
-<Main title="Test Form">
+<Main
+  title="Test form (noindex)"
+  description="Contact form test page. Not intended for search engine indexing."
+  noindex={true}
+>
 <Header/>
 
+<h1 class="sr-only">Contact form test</h1>
 <ContactForm/>
 
 </Main>

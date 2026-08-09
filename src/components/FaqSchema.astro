@@ -1,0 +1,11 @@
+---
+import { getFaqSchema } from '../utils/schema';
+
+interface Props {
+  locale?: 'it' | 'en';
+}
+
+const { locale = 'it' } = Astro.props;
+const schema = getFaqSchema(locale);
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

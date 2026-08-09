@@ -10,6 +10,7 @@
     },
     "hero": {
         "title": "Nel cuore della campagna bolgherese",
+        "h1": "Agriturismo a Bolgheri tra i vigneti, a 6 km dal mare",
         "claim": "La Rondine Agriturismo a Bolgheri",
       "subtitle": "Un agriturismo semplice, in un posto bellissimo!",
       "prenota": "Prenota ora",
@@ -200,7 +201,7 @@
 "scoprilo":"Scoprilo"
   },
   "cantina" :{
-    "title1" :"Prova i nostri vini in una fantastica degustazione",
+    "title1" :"Degustazione dei vini DOC Bolgheri in agriturismo",
     "text1" :"Per coloro che lo desiderano, durante la permanenza, sarà possibile visitare la cantina e degustare i vini in produzione. Inoltre nel periodo della vendemmia, gli ospiti potranno assistere alla raccolta dell'uva, potendo constatare dal vivo quanto sia emozionante il lavoro della campagna.",
     "btn1":"Prenota adesso la degustazione",
     "btn2":"Dove Siamo",

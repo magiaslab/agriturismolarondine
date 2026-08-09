@@ -1,12 +1,16 @@
 ---
+import { ensureI18n } from "../utils/i18n";
+import { getPageSeo, warnSeoLengths } from "../utils/seo";
 import MainLayout from "../layouts/Main.astro";
+import AgriturismoSchema from "../components/AgriturismoSchema.astro";
+import FaqSchema from "../components/FaqSchema.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LightweightSlider from "../components/LightweightSlider.astro";
 import BookingBanner from "../components/BookingBanner.astro";
 import { getImage } from "astro:assets";
 import { Image } from "astro:assets";
-import i18next, { t, changeLanguage } from "i18next";
+import i18next, { t } from "i18next";
 import myBackground from "../assets/img/image00002.jpeg";
 const optimizedBackground = await getImage({ src: myBackground, format: "webp" });
 const lang = i18next.language;
@@ -27,7 +31,6 @@ import sliderImg2 from "../assets/img/campo-al-noce_03.webp";
 import sliderImg3 from "../assets/img/image00001.jpeg";
 import sliderImg4 from "../assets/img/image00002.jpeg";
 
-changeLanguage("it");
 
 // Configurazione slider agriturismo con immagini ottimizzate
 const agriturismoImages = [
@@ -48,13 +51,25 @@ const agriturismoImages = [
     alt: t("agriturismo.slider.alt4")
   }
 ];
+
+await ensureI18n("it");
+
+const seoData = getPageSeo('it', 'agriturismo');
+warnSeoLengths('it', 'agriturismo', seoData);
 ---
 
 
 
 
 
-<MainLayout title="Agriturismo La Rondine Bolgheri">
+<MainLayout
+  title={seoData.title}
+  description={seoData.description}
+  canonical={seoData.canonical}
+>
+<AgriturismoSchema />
+<FaqSchema locale="it" />
+
 <Header/>
 <LightweightSlider images={agriturismoImages} autoplay={true} interval={4000} />
 <BookingBanner/>

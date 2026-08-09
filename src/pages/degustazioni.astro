@@ -1,4 +1,5 @@
 ---
+import { ensureI18n } from "../utils/i18n";
 import MainLayout from "../layouts/Main.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -22,11 +23,15 @@ import img7 from "../assets/img/image00012.jpeg";
 import img8 from "../assets/img/image00013.jpeg";
 import img9 from "../assets/img/campo-al-noce_03.webp";
 
-changeLanguage("it");
+await ensureI18n("it");
 ---
 
 
-<MainLayout title="Degustazioni - Agriturismo La Rondine Bolgheri">
+<MainLayout
+  title="Degustazioni - Agriturismo La Rondine Bolgheri"
+  description="Pagina legacy degustazioni. Verrà reindirizzata a /cantina/."
+  noindex={true}
+>
 <Header/>
 <section class="bg-secondary dark:bg-gray-900">
     <div class="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
@@ -69,7 +74,7 @@ changeLanguage("it");
   
         <div class="md:pt-8">
   
-          <h1 class="mb-4 text-center text-4xl font-bold text-primary sm:text-3xl md:mb-6 md:text-left">{t("cantina.title3")}</h1>
+          <h2 class="mb-4 text-center text-4xl font-bold text-primary sm:text-3xl md:mb-6 md:text-left">{t("cantina.title3")}</h2>
   
           <p class="mb-6 text-gray-500 sm:text-lg md:mb-8">{t("cantina.text4")}</p>
   
