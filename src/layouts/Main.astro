@@ -2,9 +2,9 @@
 import { SEO } from "astro-seo";
 import i18next from "i18next";
 import 'aos/dist/aos.css';
-import { HeadHrefLangs } from "astro-i18next/components";
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/open-sans';
+import '../styles/global.css';
 import CookieConsent from '../components/CookieConsent.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '../utils/seo';
 
@@ -82,7 +82,6 @@ const enAlternate = isEn
   />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <HeadHrefLangs />
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -102,7 +101,7 @@ const enAlternate = isEn
       }
     </style>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZMG6J5XPH"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -119,7 +118,6 @@ const enAlternate = isEn
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js" defer></script>
     <script is:inline defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js"></script>
     <script is:inline src="/fslightbox.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
 
     <script>
       import AOS from "aos";
